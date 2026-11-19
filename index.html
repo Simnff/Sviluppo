@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sviluppo">
+<title>Sviluppo Fomapan 100</title>
+<style>
+:root{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--tx2:#6b6a66;--bd:#e3e1da;--ac:#1f1e1d;--acx:#faf9f5;--sel:#e6f1fb;--seltx:#0c447c;--warn:#fff4dd;--warntx:#633806;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--card:#2a2927;--tx:#f1efe8;--tx2:#a8a69e;--bd:#3d3b38;--ac:#f1efe8;--acx:#1f1e1d;--sel:#0c447c;--seltx:#e6f1fb;--warn:#412402;--warntx:#faeeda}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--card:#2a2927;--tx:#f1efe8;--tx2:#a8a69e;--bd:#3d3b38;--ac:#f1efe8;--acx:#1f1e1d;--sel:#0c447c;--seltx:#e6f1fb;--warn:#412402;--warntx:#faeeda}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--tx2);font-size:14px;margin:0 0 24px}
+.lb{font-size:13px;color:var(--tx2);margin:20px 0 8px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{font:inherit;font-size:15px;min-height:46px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button:active{transform:scale(.98)}
+button.on{background:var(--sel);color:var(--seltx);border-color:var(--seltx);font-weight:500}
+.m{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.m small{display:block;color:var(--tx2);font-size:13px}
+.m b{font-size:22px;font-weight:500}
+.fx{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fr button{width:46px;font-size:20px}
+.fr .n{font-size:28px;font-weight:500;text-align:center;flex:1}
+.fr .n small{display:block;font-size:12px;color:var(--tx2);font-weight:400}
+.row2{display:flex;gap:8px;margin-top:12px}
+.row2 button{flex:1;font-size:14px}
+.warn{background:var(--warn);color:var(--warntx);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:12px}
+.st{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}
+.st b{font-weight:500;display:block}
+.st .d{font-size:13px;color:var(--tx2);display:block}
+.st button{min-width:96px;min-height:42px;font-size:14px}
+.hd{font-size:13px;color:var(--tx2);margin:28px 0 0}
+.note{font-size:12px;color:var(--tx2);margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sviluppo Fomapan 100</h1>
+<p class="sub">Bellini Euro HC 1+31 · FX 100 1+4 · 20°C</p>
+
+<p class="lb">Rullini 35mm in tank</p>
+<div class="g" id="r"><button data-v="1" class="on">1 rullino · 375 cc</button><button data-v="2">2 rullini · 650 cc</button></div>
+
+<p class="lb">ISO a cui hai scattato</p>
+<div class="g" id="i"><button data-v="100">100 ISO</button><button data-v="200" class="on">200 ISO</button><button data-v="400">400 ISO</button><button data-v="800">800 ISO</button></div>
+
+<p class="lb">Fissaggio già usato</p>
+<div class="fx">
+<div class="fr"><button id="mn" aria-label="Meno">−</button><div class="n"><span id="nu">0</span><small>rullini già fissati</small></div><button id="pl" aria-label="Più">+</button></div>
+<div class="row2"><button id="add">Aggiungi i rullini di oggi</button><button id="rst">Fissaggio nuovo</button></div>
+<div class="warn" id="wr" hidden></div>
+</div>
+
+<div class="g" style="margin-top:20px">
+<div class="m"><small>Rivelatore</small><b id="m1"></b><small id="m1b"></small></div>
+<div class="m"><small>Fissaggio</small><b id="m2"></b><small id="m2b"></small></div>
+</div>
+<div class="g" style="margin-top:8px">
+<div class="m"><small>Sviluppo</small><b id="tv"></b><small id="pu"></small></div>
+<div class="m"><small>Fissaggio</small><b id="tf"></b><small>tempo calcolato</small></div>
+</div>
+
+<p class="hd">Procedimento</p>
+<div class="st"><div><b>1. Prepara a 20°C</b><span class="d" id="s1"></span></div></div>
+<div class="st"><div><b>2. Sviluppo</b><span class="d">Versa in fretta. Agita continuo 30 s, poi 10 s ogni minuto. Svuota.</span></div><button id="bd">Avvia</button></div>
+<div class="st"><div><b>3. Arresto, giro 1</b><span class="d" id="s3"></span></div><button data-s="60">Avvia 1:00</button></div>
+<div class="st"><div><b>4. Arresto, giro 2</b><span class="d" id="s4"></span></div><button data-s="60">Avvia 1:00</button></div>
+<div class="st"><div><b>5. Fissaggio</b><span class="d">Capovolgi continuo il 1° minuto, poi 2–3 volte ogni minuto. Recupera in bottiglia.</span></div><button id="bf">Avvia</button></div>
+<div class="st"><div><b>6. Lavaggio Ilford</b><span class="d" id="s6"></span></div></div>
+<div class="st"><div><b>7. Rinse acqua distillata</b><span class="d" id="s7"></span></div><button data-s="120">Avvia 2:00</button></div>
+<div class="st"><div><b>8. Asciugatura</b><span class="d">Appendi con un peso in fondo, senza polvere.</span></div></div>
+
+<p class="note">I tempi a 400 e 800 ISO e la regola del fissaggio (4:00 più 20 s per ogni uso, massimo 6:00) sono stime, non dati del produttore. Fai una prova con un pezzo di pellicola.</p>
+</main>
+<script>
+var T={100:360,200:480,400:630,800:810};
+var R=1,I=200,U=0,cur=null,iv=null,KEY='fixer-uses';
+function g(id){return document.getElementById(id)}
+function f(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function mm(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function ld(){try{var v=parseInt(localStorage.getItem(KEY),10);if(v>=0&&v<100)U=v}catch(e){}}
+function sv(){try{localStorage.setItem(KEY,String(U))}catch(e){}}
+function stop(){if(iv){clearInterval(iv);iv=null}if(cur){cur.textContent=cur.getAttribute('data-l');cur=null}}
+function setb(b,s){b.setAttribute('data-s',s);b.setAttribute('data-l','Avvia '+mm(s));b.textContent='Avvia '+mm(s)}
+function calc(){
+var v=R==1?375:650,dv=v/32,dw=v-dv,fx=v/5,fw=v-fx,t=T[I],pu=Math.round(Math.log(I/100)/Math.log(2)),ft=Math.min(240+20*U,360);
+g('nu').textContent=U;
+g('m1').textContent=f(dv)+' ml';g('m1b').textContent='+ '+f(dw)+' ml acqua';
+g('m2').textContent=f(fx)+' ml';g('m2b').textContent='+ '+f(fw)+' ml acqua';
+g('tv').textContent=mm(t);g('pu').textContent='push +'+pu+(I>=400?' · stima':'');
+g('tf').textContent=mm(ft);
+g('s1').textContent='Rivelatore '+f(dv)+' ml + '+f(dw)+' ml acqua. Fissaggio '+f(fx)+' ml + '+f(fw)+' ml acqua.';
+g('s3').textContent=v+' ml di acqua, capovolgi continuo, svuota.';
+g('s4').textContent=v+' ml di acqua pulita, capovolgi continuo, svuota.';
+g('s6').textContent='3 riempimenti da '+v+' ml: 5, 10 e 20 capovolgimenti.';
+g('s7').textContent=v+' ml di acqua distillata, capovolgi ogni tanto, svuota.';
+var w=g('wr');
+if(U>=8){w.hidden=false;w.textContent='Fissaggio già molto usato. Fai un test di chiarificazione su un pezzo di pellicola e valuta di cambiarlo.'}
+else if(U>=6){w.hidden=false;w.textContent='Il tempo ha raggiunto il massimo di 6:00. Controlla che la pellicola sia ben chiarificata.'}
+else w.hidden=true;
+setb(g('bd'),t);setb(g('bf'),ft);stop();
+}
+function sel(id,fn){
+document.querySelectorAll('#'+id+' button').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');fn(parseInt(b.getAttribute('data-v'),10));calc()})})}
+sel('r',function(x){R=x});
+sel('i',function(x){I=x});
+g('pl').addEventListener('click',function(){if(U<99){U++;sv();calc()}});
+g('mn').addEventListener('click',function(){if(U>0){U--;sv();calc()}});
+g('add').addEventListener('click',function(){U=Math.min(99,U+R);sv();calc()});
+g('rst').addEventListener('click',function(){U=0;sv();calc()});
+document.querySelectorAll('.st button').forEach(function(b){
+b.setAttribute('data-l',b.textContent);
+b.addEventListener('click',function(){
+if(cur===b){stop();return}
+stop();
+var s=parseInt(b.getAttribute('data-s'),10);
+cur=b;b.textContent=mm(s);
+iv=setInterval(function(){
+s--;
+if(s<=0){clearInterval(iv);iv=null;cur=null;b.textContent='Finito';try{navigator.vibrate&&navigator.vibrate(500)}catch(e){}setTimeout(function(){b.textContent=b.getAttribute('data-l')},3000);return}
+b.textContent=mm(s)},1000)
+})});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+ld();calc();
+</script>
+</body>
+</html>
