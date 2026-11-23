@@ -18,7 +18,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
-main{max-width:480px;margin:0 auto;padding:20px 16px 110px}
+main{max-width:480px;margin:0 auto;padding:20px 16px 120px}
 h1{font-size:22px;font-weight:500;margin:0}
 .sub{color:var(--tx2);font-size:14px;margin:2px 0 20px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -33,9 +33,11 @@ button:active{transform:scale(.97)}
 .fr .n{flex:1;text-align:center;font-size:26px;font-weight:500;line-height:1.1}
 .fr .n small{display:block;font-size:12px;font-weight:400;color:var(--tx2)}
 .bar{height:8px;border-radius:4px;background:var(--bd);margin-top:14px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s,background .3s}
+.bar i{display:block;height:100%;width:0;transition:width .3s,background .3s}
 .gs{font-size:13px;margin:8px 0 0}
 .ghost{width:100%;margin-top:10px;font-size:14px;min-height:40px;color:var(--tx2)}
+.wn{border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;background:var(--card);border:1px solid var(--wa);color:var(--tx)}
+.wn p{margin:0}.wn p+p{margin-top:6px}
 .mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .m{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
 .m small{display:block;color:var(--tx2);font-size:12px}
@@ -45,11 +47,14 @@ button:active{transform:scale(.97)}
 .rl li:first-child{border-top:0}
 .rl b{font-weight:500}
 .rl span{display:block;color:var(--tx2);font-size:13px}
+details summary{cursor:pointer;font-size:14px;min-height:30px}
 .note{font-size:12px;color:var(--tx2);margin-top:8px}
 .go{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
-.go button{display:block;width:100%;max-width:480px;margin:0 auto;min-height:54px;font-size:17px;font-weight:500;background:var(--ac);color:var(--acx);border:0}
+.go div{display:grid;grid-template-columns:1fr 2fr;gap:8px;max-width:480px;margin:0 auto}
+.go button{min-height:54px;font-size:16px;font-weight:500}
+.go .p{background:var(--ac);color:var(--acx);border:0;font-size:17px}
 #rn{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
-#rn[hidden]{display:none}
+[hidden]{display:none!important}
 .rt{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--tx2)}
 .rt button{min-height:36px;font-size:13px;padding:0 14px}
 .pg{display:flex;gap:4px;margin:12px 0 0}
@@ -58,13 +63,28 @@ button:active{transform:scale(.97)}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
 #sn{font-size:24px;font-weight:500;margin:0}
 #sd{color:var(--tx2);font-size:15px;margin:8px auto 0;max-width:340px}
+#sw{color:var(--ba);font-size:14px;margin:10px auto 0;max-width:340px}
 #tm{font-size:84px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1;margin:22px 0 4px}
-#cu{font-size:20px;font-weight:500;min-height:30px;border-radius:10px;padding:2px 0}
-#cu.ag{color:var(--ba)}
-#cu.fe{color:var(--tx2)}
-.bt{display:grid;grid-template-columns:1fr 2fr;gap:10px}
-.bt button{min-height:60px;font-size:18px}
-.bt .p{background:var(--ac);color:var(--acx);border:0;font-weight:500}
+#cu{font-size:20px;font-weight:500;min-height:30px}
+#cu.ag{color:var(--ba)}#cu.fe{color:var(--tx2)}
+#ts{text-align:center;font-size:13px;color:var(--ok);min-height:20px}
+.bt{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px}
+.bt button{min-height:60px;font-size:16px}
+.bt .p{background:var(--ac);color:var(--acx);border:0;font-weight:500;font-size:18px}
+#dk{position:fixed;inset:0;z-index:20;background:#000;color:#c00;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));user-select:none;-webkit-user-select:none}
+#dk button{background:#000;color:#c00;border:1px solid #500;font-size:17px}
+#dset{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:420px;width:100%;margin:0 auto}
+.dl{margin:0;text-align:center;font-size:14px;color:#800}
+#dtime{text-align:center;font-size:72px;font-variant-numeric:tabular-nums;line-height:1.1}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dg button{min-height:52px}
+.dg button.on{border-color:#c00;background:#200}
+#dgo{min-height:64px;font-size:22px;border-color:#c00}
+#drun{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
+#dnum{font-variant-numeric:tabular-nums;line-height:1;font-size:min(46vw,48vh)}
+#dnum.l{font-size:min(25vw,40vh)}
+#dnum.w{opacity:.45}
+#dhint{font-size:12px;color:#300;margin:24px 0 0}
 </style>
 </head>
 <body>
@@ -74,14 +94,14 @@ button:active{transform:scale(.97)}
 
 <div class="card">
 <p class="lb">Rullini 35mm in tank</p>
-<div class="seg" id="r"><button data-v="1" class="on">1 · 375 cc</button><button data-v="2">2 · 650 cc</button></div>
+<div class="seg" id="r"><button data-v="1">1 · 375 cc</button><button data-v="2">2 · 650 cc</button></div>
 <p class="lb">ISO a cui hai scattato</p>
-<div class="seg" id="i"><button data-v="100">100</button><button data-v="200" class="on">200</button><button data-v="400">400</button><button data-v="800">800</button></div>
+<div class="seg" id="i"><button data-v="100">100</button><button data-v="200">200</button><button data-v="400">400</button><button data-v="800">800</button></div>
 </div>
 
 <div class="card">
-<p class="lb">Fissaggio in bottiglia (soluzione pronta)</p>
-<div class="seg" id="l"><button data-v="0.5">0,5 L</button><button data-v="1" class="on">1 L</button><button data-v="2">2 L</button></div>
+<p class="lb">Fissaggio già diluito in bottiglia</p>
+<div class="seg" id="l"><button data-v="0.5">0,5 L</button><button data-v="0.7">0,7 L</button><button data-v="1">1 L</button><button data-v="2">2 L</button></div>
 <p class="lb">Rullini già fissati con questo fissaggio</p>
 <div class="fr"><button id="mn" aria-label="Meno">−</button><div class="n"><span id="nu">0</span><small id="cp"></small></div><button id="pl" aria-label="Più">+</button></div>
 <div class="bar"><i id="br"></i></div>
@@ -89,52 +109,82 @@ button:active{transform:scale(.97)}
 <button class="ghost" id="rst">Ho preparato fissaggio nuovo</button>
 </div>
 
+<div class="wn" id="wn" hidden></div>
+
 <div class="mg">
 <div class="m"><small>Rivelatore</small><b id="m1"></b><small id="m1b"></small></div>
-<div class="m"><small>Fissaggio</small><b id="m2"></b><small id="m2b"></small></div>
+<div class="m"><small id="m2t">Fissaggio</small><b id="m2"></b><small id="m2b"></small></div>
 <div class="m"><small>Tempo sviluppo</small><b id="tv"></b><small id="pu"></small></div>
 <div class="m"><small>Tempo fissaggio</small><b id="tf"></b><small>stimato</small></div>
 </div>
 
 <div class="card" style="margin-top:12px"><ul class="rl" id="rl"></ul></div>
-<p class="note">Capacità: 15 rullini 35mm per litro (estremo basso dei 15–20 indicati dai rivenditori Bellini). Il tempo di fissaggio parte da 5:00 e cresce fino a +50% al limite: è una stima mia. Il tempo di sviluppo a 400 e 800 ISO è una stima. Verifica sempre con un test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente.</p>
+
+<div class="card"><details><summary>Impostazioni</summary>
+<p class="lb" style="margin-top:12px">Tempo base del fissaggio nuovo</p>
+<div class="seg" id="fb"><button data-v="4">4 min</button><button data-v="5">5 min</button><button data-v="6">6 min</button></div>
+<p class="lb">Rullini consigliati per litro di fissaggio</p>
+<div class="seg" id="cl"><button data-v="12">12</button><button data-v="15">15</button><button data-v="20">20</button></div>
+<p class="lb">Suoni</p>
+<div class="seg" id="sn2"><button data-v="1">Attivi</button><button data-v="0">Muti</button></div>
+</details></div>
+
+<p class="note">Tutti i tempi valgono a 20°C. Capacità: i rivenditori Bellini indicano 15–20 rullini per litro; 15 è il valore prudente. Il tempo di fissaggio cresce fino a +50% al limite: è una stima mia, come i tempi di sviluppo a 400 e 800 ISO. Verifica con un test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente.</p>
 </main>
 
-<div class="go"><button id="st">Avvia sessione guidata</button></div>
+<div class="go"><div><button id="dkb">Camera oscura</button><button class="p" id="st">Avvia sessione guidata</button></div></div>
 
 <div id="rn" hidden>
 <div class="rt"><span id="sc"></span><button id="ex">Esci</button></div>
 <div class="pg" id="pg"></div>
-<div class="mid"><p id="sn"></p><p id="sd"></p><div id="tm"></div><div id="cu"></div></div>
-<div class="bt"><button id="sk">Salta</button><button class="p" id="pb"></button></div>
+<div class="mid"><p id="sn"></p><p id="sd"></p><p id="sw"></p><div id="tm"></div><div id="cu"></div></div>
+<div id="ts"></div>
+<div class="bt"><button id="bk">Indietro</button><button id="sk">Salta</button><button class="p" id="pb"></button></div>
+</div>
+
+<div id="dk" hidden>
+<div id="dset">
+<p class="dl">Camera oscura · timer</p>
+<div id="dtime"></div>
+<div class="dg"><button data-d="-60">− 1 min</button><button data-d="60">+ 1 min</button><button data-d="-10">− 10 s</button><button data-d="10">+ 10 s</button><button data-d="-1">− 1 s</button><button data-d="1">+ 1 s</button></div>
+<div class="dg"><button id="ddl"></button><button id="dsn"></button></div>
+<button id="dgo">Avvia</button>
+<button id="dex">Esci</button>
+</div>
+<div id="drun" hidden><div id="dnum"></div><p id="dhint">tocca: pausa · tieni premuto: stop</p></div>
 </div>
 
 <script>
 var T={100:360,200:480,400:630,800:810};
-var R=1,I=200,L=1,U=0,S=[],si=0,rem=0,tot=0,run=false,endAt=0,tk=null,wl=null,ctx=null,lastCue='';
+var R=1,I=200,L=0.7,U=0,FB=5,CL=15,SND=1,S=[],si=0,rem=0,tot=0,st='idle',endAt=0,tk=null,wl=null,ctx=null,lastCue='',exT=0;
+var DT=10,DD=1,DS=1,dst='set',dWait=0,dEnd=0,dRem=0,dtk=null,dlp=0,dlpT=0;
 function g(x){return document.getElementById(x)}
 function f(n){return (Math.round(n*10)/10).toString().replace('.',',')}
 function mm(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
-function ld(){try{var u=parseInt(localStorage.getItem('fx-u'),10),l=parseFloat(localStorage.getItem('fx-l'));if(u>=0&&u<200)U=u;if(l==0.5||l==1||l==2)L=l}catch(e){}}
-function sv(){try{localStorage.setItem('fx-u',U);localStorage.setItem('fx-l',L)}catch(e){}}
-function cap(){return Math.floor(15*L)}
-function fixT(){var q=Math.min(U/cap(),1);return Math.round(300*(1+0.5*q)/5)*5}
+function ld(){try{
+var a=parseInt(localStorage.getItem('fx-u'),10),b=parseFloat(localStorage.getItem('fx-l')),c=parseInt(localStorage.getItem('fx-r'),10),d=parseInt(localStorage.getItem('fx-i'),10),e=parseInt(localStorage.getItem('fx-fb'),10),h=parseInt(localStorage.getItem('fx-cl'),10),s=localStorage.getItem('fx-s'),t=parseInt(localStorage.getItem('dk-t'),10),w=localStorage.getItem('dk-d'),q=localStorage.getItem('dk-s');
+if(a>=0&&a<200)U=a;if([0.5,0.7,1,2].indexOf(b)>-1)L=b;if(c==1||c==2)R=c;if(T[d])I=d;if(e>=4&&e<=6)FB=e;if([12,15,20].indexOf(h)>-1)CL=h;if(s==='0')SND=0;if(t>=1&&t<3600)DT=t;if(w==='0')DD=0;if(q==='0')DS=0}catch(x){}}
+function sv(){try{localStorage.setItem('fx-u',U);localStorage.setItem('fx-l',L);localStorage.setItem('fx-r',R);localStorage.setItem('fx-i',I);localStorage.setItem('fx-fb',FB);localStorage.setItem('fx-cl',CL);localStorage.setItem('fx-s',SND);localStorage.setItem('dk-t',DT);localStorage.setItem('dk-d',DD);localStorage.setItem('dk-s',DS)}catch(e){}}
+function cap(){return Math.max(1,Math.floor(CL*L+1e-9))}
+function fixT(){var q=Math.min(U/cap(),1);return Math.round(FB*60*(1+0.5*q)/5)*5}
 function vol(){return R==1?375:650}
 function steps(){
-var v=vol(),dv=v/32,fx=v/5;
+var v=vol(),dv=v/32,fx=v/5,re=U>0,q=U/cap();
 return [
-{n:'Prepara a 20°C',d:'Rivelatore '+f(dv)+' ml + '+f(v-dv)+' ml acqua. Fissaggio '+f(fx)+' ml + '+f(v-fx)+' ml acqua.',s:0},
+{n:'Prepara a 20°C',d:'Rivelatore '+f(dv)+' ml + '+f(v-dv)+' ml acqua. '+(re?'Fissaggio: usa quello recuperato, servono '+v+' ml dalla bottiglia.':'Fissaggio nuovo: '+f(fx)+' ml + '+f(v-fx)+' ml acqua.'),s:0},
 {n:'Sviluppo',d:'Versa in fretta e avvia. Agita continuo 30 s, poi 10 s ogni minuto. Svuota alla fine.',s:T[I],dev:1},
 {n:'Arresto, giro 1',d:v+' ml di acqua, capovolgi continuo, svuota.',s:60},
 {n:'Arresto, giro 2',d:v+' ml di acqua pulita, capovolgi continuo, svuota.',s:60},
-{n:'Fissaggio',d:'Capovolgi continuo il 1° minuto, poi 2–3 volte al minuto. Poi recupera in bottiglia.',s:fixT()},
+{n:'Fissaggio',d:'Capovolgi continuo il 1° minuto, poi 2–3 volte al minuto. Poi recupera in bottiglia.',s:fixT(),fix:1,w:q>=1?'Fissaggio al limite: cambialo o fai un test di chiarificazione.':''},
 {n:'Lavaggio, 5 capovolgimenti',d:v+' ml di acqua, svuota del tutto.',s:0},
 {n:'Lavaggio, 10 capovolgimenti',d:'Acqua fresca, svuota del tutto.',s:0},
 {n:'Lavaggio, 20 capovolgimenti',d:'Acqua fresca, svuota del tutto.',s:0},
 {n:'Rinse acqua distillata',d:v+' ml di acqua distillata, capovolgi ogni tanto, svuota.',s:120},
 {n:'Asciugatura',d:'Appendi con un peso in fondo, senza polvere.',s:0}]}
+function pr(id,val){document.querySelectorAll('#'+id+' button').forEach(function(b){var on=parseFloat(b.getAttribute('data-v'))==val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function calc(){
-var v=vol(),dv=v/32,fx=v/5,c=cap(),q=U/c,p=Math.round(Math.log(I/100)/Math.log(2));
+var v=vol(),dv=v/32,fx=v/5,c=cap(),q=U/c,p=Math.round(Math.log(I/100)/Math.log(2)),re=U>0;
+pr('r',R);pr('i',I);pr('l',L);pr('fb',FB);pr('cl',CL);pr('sn2',SND);
 g('nu').textContent=U;g('cp').textContent='su '+c+' consigliati';
 var b=g('br');b.style.width=Math.min(q*100,100)+'%';b.style.background=q>=1?'var(--ba)':q>=0.6?'var(--wa)':'var(--ok)';
 var gs=g('gs');
@@ -142,62 +192,107 @@ if(q>=1){gs.textContent='Limite raggiunto: cambia il fissaggio.';gs.style.color=
 else if(q>=0.6){gs.textContent='Ci sei quasi: ancora '+(c-U)+' rullini, poi cambialo.';gs.style.color='var(--wa)'}
 else{gs.textContent='In buone condizioni: ancora '+(c-U)+' rullini.';gs.style.color='var(--ok)'}
 g('m1').textContent=f(dv)+' ml';g('m1b').textContent='+ '+f(v-dv)+' ml acqua';
-g('m2').textContent=f(fx)+' ml';g('m2b').textContent='+ '+f(v-fx)+' ml acqua';
-g('tv').textContent=mm(T[I]);g('pu').textContent='push +'+p+(I>=400?' · stima':'');
+g('m2t').textContent=re?'Fissaggio (riuso)':'Fissaggio (nuovo)';
+g('m2').textContent=re?v+' ml':f(fx)+' ml';g('m2b').textContent=re?'dalla bottiglia, già diluito':'+ '+f(v-fx)+' ml acqua';
+g('tv').textContent=mm(T[I]);g('pu').textContent=p?'push +'+p+(I>=400?' · stima':''):'nessun push';
 g('tf').textContent=mm(fixT());
+var w=[];
+if(re&&L*1000<v)w.push('Hai circa '+Math.round(L*1000)+' ml di fissaggio ma la tank ne richiede '+v+': non copre la pellicola. Prepara fissaggio nuovo o usa 1 rullino.');
+else if(re&&L*1000-v<50)w.push('La bottiglia ha poco margine ('+Math.round(L*1000)+' ml per '+v+' ml): ad ogni travaso se ne perde un po’.');
+if(re&&q>=1)w.push('Hai superato i '+c+' rullini consigliati: meglio cambiare il fissaggio.');
+if(re&&U+R>c)w.push('Con questa sessione arrivi a '+(U+R)+' rullini, oltre il limite di '+c+'.');
+var wn=g('wn');wn.hidden=!w.length;wn.innerHTML=w.map(function(x){return '<p>'+x+'</p>'}).join('');
 var h='';steps().forEach(function(s,k){h+='<li><b>'+(k+1)+'. '+s.n+(s.s?' · '+mm(s.s):'')+'</b><span>'+s.d+'</span></li>'});
-g('rl').innerHTML=h;
+g('rl').innerHTML=h;sv();
 }
-function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn(parseFloat(b.getAttribute('data-v')));sv();calc()})})}
-seg('r',function(x){R=x});seg('i',function(x){I=x});seg('l',function(x){L=x});
-g('pl').onclick=function(){if(U<199){U++;sv();calc()}};
-g('mn').onclick=function(){if(U>0){U--;sv();calc()}};
-g('rst').onclick=function(){U=0;sv();calc()};
+function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){fn(parseFloat(b.getAttribute('data-v')));calc()})})}
+seg('r',function(x){R=x});seg('i',function(x){I=x});seg('l',function(x){L=x});seg('fb',function(x){FB=x});seg('cl',function(x){CL=x});seg('sn2',function(x){SND=x});
+g('pl').onclick=function(){if(U<199){U++;calc()}};
+g('mn').onclick=function(){if(U>0){U--;calc()}};
+g('rst').onclick=function(){U=0;calc()};
 
-function beep(n){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();for(var k=0;k<n;k++){var o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=880;o.connect(a);a.connect(ctx.destination);var t=ctx.currentTime+k*0.28;a.gain.setValueAtTime(0.2,t);a.gain.exponentialRampToValueAtTime(0.001,t+0.2);o.start(t);o.stop(t+0.22)}}catch(e){}}
+function beep(n){if(!SND||!n)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume();for(var k=0;k<n;k++){var o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=880;o.connect(a);a.connect(ctx.destination);var t=ctx.currentTime+k*0.28;a.gain.setValueAtTime(0.2,t);a.gain.exponentialRampToValueAtTime(0.001,t+0.2);o.start(t);o.stop(t+0.22)}}catch(e){}}
+function prime(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){}}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function lock(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(x){wl=x}).catch(function(){})}catch(e){}}
+function lock(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(x){wl=x;x.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
 function unlock(){try{wl&&wl.release();wl=null}catch(e){}}
+
 function show(){
-var s=S[si];rem=s.s;tot=s.s;run=false;lastCue='';
+var s=S[si];rem=s.s;tot=s.s;st='idle';lastCue='';clearInterval(tk);
 g('sc').textContent='Passo '+(si+1)+' di '+S.length;
-g('sn').textContent=s.n;g('sd').textContent=s.d;
+g('sn').textContent=s.n;g('sd').textContent=s.d;g('sw').textContent=s.w||'';
 g('tm').textContent=s.s?mm(s.s):'';g('cu').textContent='';g('cu').className='';
 var h='';S.forEach(function(x,k){h+='<i class="'+(k<si?'d':k==si?'c':'')+'"></i>'});g('pg').innerHTML=h;
 g('pb').textContent=s.s?'Avvia':(si==S.length-1?'Fine':'Fatto');
 g('sk').style.visibility=si==S.length-1?'hidden':'visible';
+g('bk').style.visibility=si==0?'hidden':'visible';
 }
+function toast(t){g('ts').textContent=t;setTimeout(function(){g('ts').textContent=''},3500)}
 function cue(){
-var s=S[si];if(!s.dev||!run)return;
+var s=S[si];if(!s.dev||st!='run')return;
 var e=tot-rem,a=e<30||(e%60)<10,c=g('cu'),k=a?'ag':'fe';
 if(k!==lastCue){lastCue=k;c.className=k;c.textContent=a?'AGITA':'Fermo';if(e>0)vib(a?[120]:[40])}
 }
 function loop(){
-if(!run)return;
+if(st!='run')return;
 rem=Math.max(0,Math.ceil((endAt-Date.now())/1000));
 g('tm').textContent=mm(rem);cue();
-if(rem<=0){run=false;clearInterval(tk);beep(3);vib([300,150,300]);g('pb').textContent='Avanti';g('cu').textContent='Tempo scaduto';g('cu').className='ag'}
+if(rem<=0){st='done';clearInterval(tk);beep(3);vib([300,150,300]);g('pb').textContent='Avanti';g('cu').textContent='Tempo scaduto';g('cu').className='ag'}
 }
-function nxt(){
-if(si>=S.length-1){end();return}
+function adv(count){
+if(count&&S[si].fix){U=Math.min(199,U+R);toast('Contatore fissaggio: '+U+' rullini');calc()}
+if(si>=S.length-1){fin();return}
 si++;show()}
-function end(){
-clearInterval(tk);run=false;unlock();g('rn').hidden=true;
-U=Math.min(199,U+R);sv();calc();window.scrollTo(0,0)}
-g('st').onclick=function(){S=steps();si=0;g('rn').hidden=false;lock();beep(0);show()};
-g('ex').onclick=function(){clearInterval(tk);run=false;unlock();g('rn').hidden=true};
-g('sk').onclick=function(){clearInterval(tk);run=false;nxt()};
+function fin(){clearInterval(tk);st='idle';unlock();g('rn').hidden=true;window.scrollTo(0,0)}
+g('st').onclick=function(){S=steps();si=0;g('rn').hidden=false;prime();lock();show()};
+g('ex').onclick=function(){
+if(st=='run'||st=='pause'||si>0){
+if(!exT){g('ex').textContent='Sicuro?';exT=setTimeout(function(){exT=0;g('ex').textContent='Esci'},3000);return}
+clearTimeout(exT);exT=0;g('ex').textContent='Esci'}
+fin()};
+g('sk').onclick=function(){adv(false)};
+g('bk').onclick=function(){if(si>0){si--;show()}};
 g('pb').onclick=function(){
 var s=S[si];
-if(!s.s||rem<=0&&!run&&g('pb').textContent=='Avanti'){clearInterval(tk);nxt();return}
-if(run){run=false;clearInterval(tk);g('pb').textContent='Riprendi';return}
-run=true;endAt=Date.now()+rem*1000;g('pb').textContent='Pausa';lastCue='';
+if(!s.s||st=='done'){adv(true);return}
+if(st=='run'){st='pause';clearInterval(tk);g('pb').textContent='Riprendi';return}
+st='run';endAt=Date.now()+rem*1000;g('pb').textContent='Pausa';lastCue='';
 clearInterval(tk);tk=setInterval(loop,250);loop()};
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&!g('rn').hidden&&!wl)lock()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&(!g('rn').hidden||!g('dk').hidden)&&!wl)lock()});
+
+/* camera oscura */
+function dfmt(s){return s<60?String(s):mm(s)}
+function dset(){g('dtime').textContent=dfmt(DT)+(DT<60?' s':'');g('ddl').textContent='Ritardo 3 s: '+(DD?'sì':'no');g('ddl').classList.toggle('on',!!DD);g('dsn').textContent='Suono: '+(DS?'sì':'no');g('dsn').classList.toggle('on',!!DS)}
+function dview(m){dst=m;g('dset').hidden=m!='set';g('drun').hidden=m=='set'}
+function dnum(t,wait){var n=g('dnum');n.textContent=dfmt(t);n.className=(t>=60?'l ':'')+(wait?'w':'')}
+function dloop(){
+var now=Date.now();
+if(dst=='wait'){if(now<dWait){dnum(Math.ceil((dWait-now)/1000),1);return}dst='run';dEnd=dWait+DT*1000}
+if(dst!='run')return;
+var r=Math.max(0,Math.ceil((dEnd-now)/1000));dnum(r,0);
+if(r<=0){dst='end';clearInterval(dtk);beep(3);vib([400,200,400])}
+}
+function dstart(){
+prime();lock();vib(20);
+var now=Date.now();dWait=now+(DD?3000:0);dEnd=dWait+DT*1000;dview(DD?'wait':'run');
+clearInterval(dtk);dtk=setInterval(dloop,100);dloop()}
+function dstop(){clearInterval(dtk);dview('set');dset()}
+g('dkb').onclick=function(){g('dk').hidden=false;lock();dview('set');dset()};
+g('dex').onclick=function(){clearInterval(dtk);g('dk').hidden=true;unlock()};
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){DT=Math.min(3599,Math.max(1,DT+parseInt(b.getAttribute('data-d'),10)));sv();dset()}});
+g('ddl').onclick=function(){DD=DD?0:1;sv();dset()};
+g('dsn').onclick=function(){DS=DS?0:1;sv();dset()};
+g('dgo').onclick=dstart;
+var dr=g('drun');
+dr.addEventListener('pointerdown',function(){dlp=0;clearTimeout(dlpT);dlpT=setTimeout(function(){dlp=1;vib(60);dstop()},900)});
+dr.addEventListener('pointerup',function(){clearTimeout(dlpT);if(dlp){dlp=0;return}
+if(dst=='run'){dRem=dEnd-Date.now();dst='pause';clearInterval(dtk);g('dnum').style.opacity='.45'}
+else if(dst=='pause'){dEnd=Date.now()+dRem;dst='run';g('dnum').style.opacity='';clearInterval(dtk);dtk=setInterval(dloop,100);dloop()}
+else if(dst=='end'||dst=='wait'){dstop()}});
+dr.addEventListener('pointercancel',function(){clearTimeout(dlpT)});
+
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-ld();
-document.querySelectorAll('#l button').forEach(function(b){b.classList.toggle('on',parseFloat(b.getAttribute('data-v'))==L)});
-calc();
+ld();calc();
 </script>
 </body>
 </html>
