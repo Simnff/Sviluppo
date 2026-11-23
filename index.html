@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Sviluppo">
 <title>Sviluppo Fomapan 100</title>
 <style>
@@ -30,29 +31,34 @@ button:active{transform:scale(.97)}
 .seg button.on{background:var(--sel);color:var(--seltx);border-color:var(--seltx);font-weight:500}
 .fr{display:flex;align-items:center;gap:10px}
 .fr button{width:46px;font-size:20px;flex:none}
-.fr .n{flex:1;text-align:center;font-size:26px;font-weight:500;line-height:1.1}
-.fr .n small{display:block;font-size:12px;font-weight:400;color:var(--tx2)}
+.fr .n{flex:1;text-align:center}
+.fr .n small{display:block;font-size:12px;color:var(--tx2)}
+input.num{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;text-align:center;width:100%;min-height:46px;font-size:18px}
+input.big{font-size:26px;font-weight:500;width:90px;min-height:50px}
+.ml{display:flex;align-items:center;gap:8px;margin-top:8px}.ml span{font-size:14px;color:var(--tx2)}
 .bar{height:8px;border-radius:4px;background:var(--bd);margin-top:14px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;transition:width .3s,background .3s}
 .gs{font-size:13px;margin:8px 0 0}
 .ghost{width:100%;margin-top:10px;font-size:14px;min-height:40px;color:var(--tx2)}
-.wn{border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;background:var(--card);border:1px solid var(--wa);color:var(--tx)}
+.wn{border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;background:var(--card);border:1px solid var(--wa)}
 .wn p{margin:0}.wn p+p{margin-top:6px}
 .mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .m{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
 .m small{display:block;color:var(--tx2);font-size:12px}
 .m b{font-size:21px;font-weight:500}
 .rl{margin:0;padding:0;list-style:none}
-.rl li{padding:11px 0;border-top:1px solid var(--bd);font-size:14px}
+.rl li{padding:11px 0;border-top:1px solid var(--bd);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .rl li:first-child{border-top:0}
 .rl b{font-weight:500}
 .rl span{display:block;color:var(--tx2);font-size:13px}
+.rl button{min-width:92px;min-height:40px;font-size:14px;flex:none}
 details summary{cursor:pointer;font-size:14px;min-height:30px}
 .note{font-size:12px;color:var(--tx2);margin-top:8px}
 .go{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
 .go div{display:grid;grid-template-columns:1fr 2fr;gap:8px;max-width:480px;margin:0 auto}
 .go button{min-height:54px;font-size:16px;font-weight:500}
 .go .p{background:var(--ac);color:var(--acx);border:0;font-size:17px}
+.go .k{background:#000;color:#e00;border:1px solid #a00}
 #rn{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
 .rt{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--tx2)}
@@ -80,6 +86,7 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 .dg button{min-height:52px}
 .dg button.on{border-color:#c00;background:#200}
 #dgo{min-height:64px;font-size:22px;border-color:#c00}
+#dnote{font-size:12px;color:#700;text-align:center;margin:0}
 #drun{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
 #dnum{font-variant-numeric:tabular-nums;line-height:1;font-size:min(46vw,48vh)}
 #dnum.l{font-size:min(25vw,40vh)}
@@ -100,10 +107,11 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 </div>
 
 <div class="card">
-<p class="lb">Fissaggio già diluito in bottiglia</p>
-<div class="seg" id="l"><button data-v="0.5">0,5 L</button><button data-v="0.7">0,7 L</button><button data-v="1">1 L</button><button data-v="2">2 L</button></div>
+<p class="lb">Fissaggio già diluito in bottiglia (ml)</p>
+<div class="seg" id="l"><button data-v="375">375</button><button data-v="650">650</button><button data-v="700">700</button><button data-v="1000">1000</button></div>
+<div class="ml"><input class="num" id="ml" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="ml di fissaggio"><span>ml, o scrivi il valore</span></div>
 <p class="lb">Rullini già fissati con questo fissaggio</p>
-<div class="fr"><button id="mn" aria-label="Meno">−</button><div class="n"><span id="nu">0</span><small id="cp"></small></div><button id="pl" aria-label="Più">+</button></div>
+<div class="fr"><button id="mn" aria-label="Meno">−</button><div class="n"><input class="num big" id="nu" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Rullini fissati"><small id="cp"></small></div><button id="pl" aria-label="Più">+</button></div>
 <div class="bar"><i id="br"></i></div>
 <p class="gs" id="gs"></p>
 <button class="ghost" id="rst">Ho preparato fissaggio nuovo</button>
@@ -129,10 +137,10 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 <div class="seg" id="sn2"><button data-v="1">Attivi</button><button data-v="0">Muti</button></div>
 </details></div>
 
-<p class="note">Tutti i tempi valgono a 20°C. Capacità: i rivenditori Bellini indicano 15–20 rullini per litro; 15 è il valore prudente. Il tempo di fissaggio cresce fino a +50% al limite: è una stima mia, come i tempi di sviluppo a 400 e 800 ISO. Verifica con un test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente. · Versione 6</p>
+<p class="note">Il contatore conta i rullini fissati, non le sessioni: il fissaggio si esaurisce in base alla pellicola che ha trattato, qualunque sia la tank. Capacità = rullini per litro × litri in bottiglia (i rivenditori Bellini indicano 15–20 per litro; 15 è il valore prudente). Tempi a 20°C. Il tempo di fissaggio cresce fino a +50% al limite, e i tempi di sviluppo a 400 e 800 ISO sono stime mie. Verifica con un test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente. · Versione 7</p>
 </main>
 
-<div class="go"><div><button id="dkb">Camera oscura</button><button class="p" id="st">Avvia sessione guidata</button></div></div>
+<div class="go"><div><button class="k" id="dkb">Camera oscura</button><button class="p" id="st">Sessione guidata</button></div></div>
 
 <div id="rn" hidden>
 <div class="rt"><span id="sc"></span><button id="ex">Esci</button></div>
@@ -147,6 +155,8 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 <p class="dl">Camera oscura · timer</p>
 <div class="di"><label><input id="dmi" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Minuti"><span>min</span></label><label><input id="dsc" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Secondi"><span>sec</span></label></div>
 <div class="dg"><button id="ddl"></button><button id="dsn"></button></div>
+<button id="dfs"></button>
+<p id="dnote" hidden>Su iPhone lo schermo intero vero non esiste: installa l’app dalla schermata Home e la barra di Safari sparisce, ma l’ora resta.</p>
 <button id="dgo">Avvia</button>
 <button id="dex">Esci</button>
 </div>
@@ -155,26 +165,26 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 
 <script>
 var T={100:360,200:480,400:630,800:810};
-var R=1,I=200,L=0.7,U=0,FB=5,CL=15,SND=1,S=[],si=0,rem=0,tot=0,st='idle',endAt=0,tk=null,wl=null,ctx=null,lastCue='',exT=0;
+var R=1,I=200,ML=700,U=0,FB=5,CL=15,SND=1,S=[],si=0,single=false,rem=0,tot=0,st='idle',endAt=0,tk=null,wl=null,ctx=null,lastCue='',exT=0,pushed=false;
 var DT=10,DD=1,DS=1,dst='set',dWait=0,dEnd=0,dRem=0,dtk=null,dlp=0,dlpT=0;
 function g(x){return document.getElementById(x)}
 function f(n){return (Math.round(n*10)/10).toString().replace('.',',')}
 function mm(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
-function ld(){try{
-var a=parseInt(localStorage.getItem('fx-u'),10),b=parseFloat(localStorage.getItem('fx-l')),c=parseInt(localStorage.getItem('fx-r'),10),d=parseInt(localStorage.getItem('fx-i'),10),e=parseInt(localStorage.getItem('fx-fb'),10),h=parseInt(localStorage.getItem('fx-cl'),10),s=localStorage.getItem('fx-s'),t=parseInt(localStorage.getItem('dk-t'),10),w=localStorage.getItem('dk-d'),q=localStorage.getItem('dk-s');
-if(a>=0&&a<200)U=a;if([0.5,0.7,1,2].indexOf(b)>-1)L=b;if(c==1||c==2)R=c;if(T[d])I=d;if(e>=4&&e<=6)FB=e;if([12,15,20].indexOf(h)>-1)CL=h;if(s==='0')SND=0;if(t>=1&&t<3600)DT=t;if(w==='0')DD=0;if(q==='0')DS=0}catch(x){}}
-function sv(){try{localStorage.setItem('fx-u',U);localStorage.setItem('fx-l',L);localStorage.setItem('fx-r',R);localStorage.setItem('fx-i',I);localStorage.setItem('fx-fb',FB);localStorage.setItem('fx-cl',CL);localStorage.setItem('fx-s',SND);localStorage.setItem('dk-t',DT);localStorage.setItem('dk-d',DD);localStorage.setItem('dk-s',DS)}catch(e){}}
-function cap(){return Math.max(1,Math.floor(CL*L+1e-9))}
+function ld(){try{var G=function(k){return localStorage.getItem(k)},
+a=parseInt(G('fx-u'),10),b=parseInt(G('fx-ml'),10),c=parseInt(G('fx-r'),10),d=parseInt(G('fx-i'),10),e=parseInt(G('fx-fb'),10),h=parseInt(G('fx-cl'),10),t=parseInt(G('dk-t'),10);
+if(a>=0&&a<200)U=a;if(b>=100&&b<=5000)ML=b;if(c==1||c==2)R=c;if(T[d])I=d;if(e>=4&&e<=6)FB=e;if([12,15,20].indexOf(h)>-1)CL=h;if(G('fx-s')==='0')SND=0;if(t>=1&&t<3600)DT=t;if(G('dk-d')==='0')DD=0;if(G('dk-s')==='0')DS=0}catch(x){}}
+function sv(){try{var P=function(k,v){localStorage.setItem(k,v)};P('fx-u',U);P('fx-ml',ML);P('fx-r',R);P('fx-i',I);P('fx-fb',FB);P('fx-cl',CL);P('fx-s',SND);P('dk-t',DT);P('dk-d',DD);P('dk-s',DS)}catch(e){}}
+function cap(){return Math.max(1,Math.floor(CL*ML/1000+1e-9))}
 function fixT(){var q=Math.min(U/cap(),1);return Math.round(FB*60*(1+0.5*q)/5)*5}
 function vol(){return R==1?375:650}
 function steps(){
 var v=vol(),dv=v/32,fx=v/5,re=U>0,q=U/cap();
 return [
 {n:'Prepara a 20°C',d:'Rivelatore '+f(dv)+' ml + '+f(v-dv)+' ml acqua. '+(re?'Fissaggio: usa quello recuperato, servono '+v+' ml dalla bottiglia.':'Fissaggio nuovo: '+f(fx)+' ml + '+f(v-fx)+' ml acqua.'),s:0},
-{n:'Sviluppo',d:'Versa in fretta e avvia. Agita continuo 30 s, poi 10 s ogni minuto. Svuota alla fine.',s:T[I],dev:1},
+{n:'Sviluppo',d:'Versa in fretta e avvia. Agita continuo 30 s, poi 10 s ogni minuto. Svuota alla fine.',s:T[I],cue:'dev'},
 {n:'Arresto, giro 1',d:v+' ml di acqua, capovolgi continuo, svuota.',s:60},
 {n:'Arresto, giro 2',d:v+' ml di acqua pulita, capovolgi continuo, svuota.',s:60},
-{n:'Fissaggio',d:'Capovolgi continuo il 1° minuto, poi 2–3 volte al minuto. Poi recupera in bottiglia.',s:fixT(),fix:1,w:q>=1?'Fissaggio al limite: cambialo o fai un test di chiarificazione.':''},
+{n:'Fissaggio',d:'Capovolgi continuo il 1° minuto, poi 2–3 volte al minuto. Poi recupera in bottiglia.',s:fixT(),fix:1,cue:'fix',w:q>=1?'Fissaggio al limite: cambialo o fai un test di chiarificazione.':''},
 {n:'Lavaggio, 5 capovolgimenti',d:v+' ml di acqua, svuota del tutto.',s:0},
 {n:'Lavaggio, 10 capovolgimenti',d:'Acqua fresca, svuota del tutto.',s:0},
 {n:'Lavaggio, 20 capovolgimenti',d:'Acqua fresca, svuota del tutto.',s:0},
@@ -182,9 +192,10 @@ return [
 {n:'Asciugatura',d:'Appendi con un peso in fondo, senza polvere.',s:0}]}
 function pr(id,val){document.querySelectorAll('#'+id+' button').forEach(function(b){var on=parseFloat(b.getAttribute('data-v'))==val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function calc(){
-var v=vol(),dv=v/32,fx=v/5,c=cap(),q=U/c,p=Math.round(Math.log(I/100)/Math.log(2)),re=U>0;
-pr('r',R);pr('i',I);pr('l',L);pr('fb',FB);pr('cl',CL);pr('sn2',SND);
-g('nu').textContent=U;g('cp').textContent='su '+c+' consigliati';
+var v=vol(),dv=v/32,fx=v/5,c=cap(),q=U/c,p=Math.round(Math.log(I/100)/Math.log(2)),re=U>0,ac=document.activeElement;
+pr('r',R);pr('i',I);pr('l',ML);pr('fb',FB);pr('cl',CL);pr('sn2',SND);
+if(ac!==g('nu'))g('nu').value=U;if(ac!==g('ml'))g('ml').value=ML;
+g('cp').textContent='rullini su '+c+' consigliati';
 var b=g('br');b.style.width=Math.min(q*100,100)+'%';b.style.background=q>=1?'var(--ba)':q>=0.6?'var(--wa)':'var(--ok)';
 var gs=g('gs');
 if(q>=1){gs.textContent='Limite raggiunto: cambia il fissaggio.';gs.style.color='var(--ba)'}
@@ -196,41 +207,59 @@ g('m2').textContent=re?v+' ml':f(fx)+' ml';g('m2b').textContent=re?'dalla bottig
 g('tv').textContent=mm(T[I]);g('pu').textContent=p?'push +'+p+(I>=400?' · stima':''):'nessun push';
 g('tf').textContent=mm(fixT());
 var w=[];
-if(re&&L*1000<v)w.push('Hai circa '+Math.round(L*1000)+' ml di fissaggio ma la tank ne richiede '+v+': non copre la pellicola. Prepara fissaggio nuovo o usa 1 rullino.');
-else if(re&&L*1000-v<50)w.push('La bottiglia ha poco margine ('+Math.round(L*1000)+' ml per '+v+' ml): ad ogni travaso se ne perde un po’.');
+if(re&&ML<v)w.push('Hai circa '+ML+' ml di fissaggio ma la tank ne richiede '+v+': non copre la pellicola. Prepara fissaggio nuovo o usa 1 rullino.');
+else if(re&&ML-v<50)w.push('La bottiglia ha poco margine ('+ML+' ml per '+v+' ml): ad ogni travaso se ne perde un po’.');
 if(re&&q>=1)w.push('Hai superato i '+c+' rullini consigliati: meglio cambiare il fissaggio.');
-if(re&&U+R>c)w.push('Con questa sessione arrivi a '+(U+R)+' rullini, oltre il limite di '+c+'.');
+else if(re&&U+R>c)w.push('Con questa sessione arrivi a '+(U+R)+' rullini, oltre il limite di '+c+'.');
 var wn=g('wn');wn.hidden=!w.length;wn.innerHTML=w.map(function(x){return '<p>'+x+'</p>'}).join('');
-var h='';steps().forEach(function(s,k){h+='<li><b>'+(k+1)+'. '+s.n+(s.s?' · '+mm(s.s):'')+'</b><span>'+s.d+'</span></li>'});
+var h='';steps().forEach(function(s,k){h+='<li><div><b>'+(k+1)+'. '+s.n+(s.s?' · '+mm(s.s):'')+'</b><span>'+s.d+'</span></div><button data-k="'+k+'">'+(s.s?'Avvia '+mm(s.s):'Apri')+'</button></li>'});
 g('rl').innerHTML=h;sv();
 }
 function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){fn(parseFloat(b.getAttribute('data-v')));calc()})})}
-seg('r',function(x){R=x});seg('i',function(x){I=x});seg('l',function(x){L=x});seg('fb',function(x){FB=x});seg('cl',function(x){CL=x});seg('sn2',function(x){SND=x});
+seg('r',function(x){R=x});seg('i',function(x){I=x});seg('l',function(x){ML=x});seg('fb',function(x){FB=x});seg('cl',function(x){CL=x});seg('sn2',function(x){SND=x});
+function numIn(id,fn){var e=g(id);e.addEventListener('focus',function(){e.select()});
+e.addEventListener('input',function(){e.value=e.value.replace(/\D/g,'');var n=parseInt(e.value,10);if(!isNaN(n)){fn(n);calc()}});
+e.addEventListener('blur',calc);e.addEventListener('keydown',function(k){if(k.key==='Enter'){k.preventDefault();e.blur()}})}
+numIn('nu',function(n){U=Math.min(199,n)});
+numIn('ml',function(n){if(n>=100)ML=Math.min(5000,n)});
 g('pl').onclick=function(){if(U<199){U++;calc()}};
 g('mn').onclick=function(){if(U>0){U--;calc()}};
-g('rst').onclick=function(){U=0;calc()};
+var rT=0;g('rst').onclick=function(){var b=g('rst');if(!rT){b.textContent='Sicuro? Azzera il contatore';rT=setTimeout(function(){rT=0;b.textContent='Ho preparato fissaggio nuovo'},3000);return}clearTimeout(rT);rT=0;b.textContent='Ho preparato fissaggio nuovo';U=0;ML=vol();calc()};
 
 function beep(n){if(!SND||!n)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume();for(var k=0;k<n;k++){var o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=880;o.connect(a);a.connect(ctx.destination);var t=ctx.currentTime+k*0.28;a.gain.setValueAtTime(0.2,t);a.gain.exponentialRampToValueAtTime(0.001,t+0.2);o.start(t);o.stop(t+0.22)}}catch(e){}}
 function prime(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){}}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function lock(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(x){wl=x;x.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
 function unlock(){try{wl&&wl.release();wl=null}catch(e){}}
+var docEl=document.documentElement,canFs=!!(docEl.requestFullscreen||docEl.webkitRequestFullscreen);
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fsOn(){try{var r=(docEl.requestFullscreen||docEl.webkitRequestFullscreen).call(docEl,{navigationUI:'hide'});if(r&&r.catch)r.catch(function(){})}catch(e){}}
+function fsOff(){try{if(isFs()){var r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
+function theme(c){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
+function ovOpen(){if(!pushed){try{history.pushState({ov:1},'');pushed=true}catch(e){}}}
+function ovClose(){if(pushed){pushed=false;try{history.back()}catch(e){}}}
+function closeAll(){clearInterval(tk);clearInterval(dtk);st='idle';g('rn').hidden=true;g('dk').hidden=true;unlock();fsOff();theme('#1f1e1d')}
+window.addEventListener('popstate',function(){
+if(!pushed)return;
+var busy=(!g('rn').hidden&&(st=='run'||st=='pause'))||(!g('dk').hidden&&(dst=='run'||dst=='pause'||dst=='wait'));
+if(busy){try{history.pushState({ov:1},'')}catch(e){}if(!g('rn').hidden)toast('Premi Esci per uscire');return}
+pushed=false;closeAll()});
 
 function show(){
 var s=S[si];rem=s.s;tot=s.s;st='idle';lastCue='';clearInterval(tk);
-g('sc').textContent='Passo '+(si+1)+' di '+S.length;
+g('sc').textContent=single?'Passo singolo':'Passo '+(si+1)+' di '+S.length;
 g('sn').textContent=s.n;g('sd').textContent=s.d;g('sw').textContent=s.w||'';
 g('tm').textContent=s.s?mm(s.s):'';g('cu').textContent='';g('cu').className='';
-var h='';S.forEach(function(x,k){h+='<i class="'+(k<si?'d':k==si?'c':'')+'"></i>'});g('pg').innerHTML=h;
+var h='';if(!single)S.forEach(function(x,k){h+='<i class="'+(k<si?'d':k==si?'c':'')+'"></i>'});g('pg').innerHTML=h;
 g('pb').textContent=s.s?'Avvia':(si==S.length-1?'Fine':'Fatto');
 g('sk').style.visibility=si==S.length-1?'hidden':'visible';
 g('bk').style.visibility=si==0?'hidden':'visible';
 }
 function toast(t){g('ts').textContent=t;setTimeout(function(){g('ts').textContent=''},3500)}
 function cue(){
-var s=S[si];if(!s.dev||st!='run')return;
-var e=tot-rem,a=e<30||(e%60)<10,c=g('cu'),k=a?'ag':'fe';
-if(k!==lastCue){lastCue=k;c.className=k;c.textContent=a?'AGITA':'Fermo';if(e>0)vib(a?[120]:[40])}
+var s=S[si];if(!s.cue||st!='run')return;
+var e=tot-rem,a=s.cue=='dev'?(e<30||(e%60)<10):(e<60||(e%60)<10),c=g('cu'),k=a?'ag':'fe';
+if(k!==lastCue){lastCue=k;c.className=k;c.textContent=a?(s.cue=='dev'?'AGITA':'CAPOVOLGI'):'Fermo';if(e>0)vib(a?[120]:[40])}
 }
 function loop(){
 if(st!='run')return;
@@ -238,30 +267,43 @@ rem=Math.max(0,Math.ceil((endAt-Date.now())/1000));
 g('tm').textContent=mm(rem);cue();
 if(rem<=0){st='done';clearInterval(tk);beep(3);vib([300,150,300]);g('pb').textContent='Avanti';g('cu').textContent='Tempo scaduto';g('cu').className='ag'}
 }
-function adv(count){
-if(count&&S[si].fix){U=Math.min(199,U+R);toast('Contatore fissaggio: '+U+' rullini');calc()}
-if(si>=S.length-1){fin();return}
+function summary(){
+clearInterval(tk);st='sum';var c=cap();
+g('sc').textContent='Fine';g('sn').textContent=single?S[0].n+' completato':'Sessione completata';
+g('sd').textContent='Fissaggio: '+U+' rullini su '+c+' consigliati'+(U<c?' (ne restano '+(c-U)+')':' (limite raggiunto)')+'. Prossimo tempo di fissaggio: '+mm(fixT())+'.';
+g('sw').textContent=U>=c?'Cambia il fissaggio prima della prossima sessione.':'';
+g('tm').textContent='✓';g('cu').textContent='';g('pb').textContent='Chiudi';
+g('sk').style.visibility='hidden';g('bk').style.visibility='hidden';
+var h='';S.forEach(function(){h+='<i class="d"></i>'});g('pg').innerHTML=single?'':h}
+function adv(){
+if(si>=S.length-1){if(S.length>1||S[si].fix)summary();else fin();return}
 si++;show()}
-function fin(){clearInterval(tk);st='idle';unlock();g('rn').hidden=true;window.scrollTo(0,0)}
-g('st').onclick=function(){S=steps();si=0;g('rn').hidden=false;prime();lock();show()};
+function fin(){clearInterval(tk);st='idle';unlock();g('rn').hidden=true;ovClose();window.scrollTo(0,0)}
+function openRun(arr,one){S=arr;si=0;single=one;g('rn').hidden=false;ovOpen();prime();lock();show()}
+g('st').onclick=function(){openRun(steps(),false)};
+g('rl').onclick=function(e){var b=e.target.closest('button');if(!b)return;openRun([steps()[parseInt(b.getAttribute('data-k'),10)]],true)};
 g('ex').onclick=function(){
-if(st=='run'||st=='pause'||si>0){
+if(st=='run'||st=='pause'||(si>0&&st!='sum')){
 if(!exT){g('ex').textContent='Sicuro?';exT=setTimeout(function(){exT=0;g('ex').textContent='Esci'},3000);return}
 clearTimeout(exT);exT=0;g('ex').textContent='Esci'}
 fin()};
-g('sk').onclick=function(){adv(false)};
+g('sk').onclick=function(){adv()};
 g('bk').onclick=function(){if(si>0){si--;show()}};
 g('pb').onclick=function(){
 var s=S[si];
-if(!s.s||st=='done'){adv(true);return}
+if(st=='sum'){fin();return}
+if(!s.s||st=='done'){adv();return}
 if(st=='run'){st='pause';clearInterval(tk);g('pb').textContent='Riprendi';return}
+if(s.fix&&!s.counted){s.counted=true;U=Math.min(199,U+R);toast('Contatore fissaggio: '+U+' rullini');calc()}
 st='run';endAt=Date.now()+rem*1000;g('pb').textContent='Pausa';lastCue='';
 clearInterval(tk);tk=setInterval(loop,250);loop()};
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&(!g('rn').hidden||!g('dk').hidden)&&!wl)lock()});
 
 /* camera oscura */
 function dfmt(s){return s<60?String(s):mm(s)}
-function dset(){var a=document.activeElement;if(a!==g('dmi'))g('dmi').value=Math.floor(DT/60);if(a!==g('dsc'))g('dsc').value=('0'+(DT%60)).slice(-2);g('ddl').textContent='Ritardo 3 s: '+(DD?'sì':'no');g('ddl').classList.toggle('on',!!DD);g('dsn').textContent='Suono: '+(DS?'sì':'no');g('dsn').classList.toggle('on',!!DS)}
+function dset(){var a=document.activeElement;if(a!==g('dmi'))g('dmi').value=Math.floor(DT/60);if(a!==g('dsc'))g('dsc').value=('0'+(DT%60)).slice(-2);
+g('ddl').textContent='Ritardo 3 s: '+(DD?'sì':'no');g('ddl').classList.toggle('on',!!DD);g('dsn').textContent='Suono: '+(DS?'sì':'no');g('dsn').classList.toggle('on',!!DS);
+g('dfs').hidden=!canFs;g('dnote').hidden=canFs;g('dfs').textContent=isFs()?'Schermo intero: attivo':'Schermo intero: attiva';g('dfs').classList.toggle('on',isFs())}
 var DH={wait:'tocca per annullare',run:'tocca: pausa · tieni premuto: stop',pause:'in pausa · tocca: riprendi · tieni premuto: stop',end:'finito · tocca per tornare'};
 function dui(){g('dhint').textContent=DH[dst]||'';g('dbt').hidden=!(dst=='end'||dst=='pause');g('dnum').style.opacity=dst=='pause'?'.45':''}
 function dview(m){dst=m;g('dset').hidden=m!='set';g('drun').hidden=m=='set';dui()}
@@ -274,13 +316,16 @@ var r=Math.max(0,Math.ceil((dEnd-now)/1000));dnum(r,0);
 if(r<=0){dst='end';clearInterval(dtk);beep(3);vib([400,200,400]);dui()}
 }
 function dstart(){
-prime();lock();vib(20);
+prime();lock();vib(20);if(canFs&&!isFs())fsOn();
 var now=Date.now();dWait=now+(DD?3000:0);dEnd=dWait+DT*1000;dview(DD?'wait':'run');
 clearInterval(dtk);dtk=setInterval(dloop,100);dloop()}
 function dstop(){clearInterval(dtk);dview('set');dset()}
-g('dkb').onclick=function(){g('dk').hidden=false;lock();dview('set');dset()};
-function dquit(){clearInterval(dtk);g('dk').hidden=true;unlock()}
+g('dkb').onclick=function(){g('dk').hidden=false;ovOpen();lock();theme('#000000');if(canFs)fsOn();dview('set');dset()};
+function dquit(){clearInterval(dtk);g('dk').hidden=true;unlock();fsOff();theme('#1f1e1d');ovClose()}
 g('dex').onclick=dquit;g('dxx').onclick=dquit;g('dbk').onclick=dstop;
+g('dfs').onclick=function(){if(isFs())fsOff();else fsOn()};
+document.addEventListener('fullscreenchange',function(){if(!g('dk').hidden&&dst=='set')dset()});
+document.addEventListener('webkitfullscreenchange',function(){if(!g('dk').hidden&&dst=='set')dset()});
 ['dmi','dsc'].forEach(function(id){var e=g(id);
 e.addEventListener('focus',function(){e.select()});
 e.addEventListener('input',function(){e.value=e.value.replace(/\D/g,'');var t=(parseInt(g('dmi').value,10)||0)*60+(parseInt(g('dsc').value,10)||0);if(t>=1){DT=Math.min(3599,t);sv()}});
@@ -298,7 +343,7 @@ else if(dst=='end'||dst=='wait'){dstop()}});
 dr.addEventListener('pointercancel',function(){clearTimeout(dlpT)});
 
 if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;
-navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl&&g('rn').hidden&&g('dk').hidden){rl=true;location.reload()}});
 window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 ld();calc();
 </script>
