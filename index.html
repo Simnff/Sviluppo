@@ -75,7 +75,7 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 #dk button{background:#000;color:#c00;border:1px solid #500;font-size:17px}
 #dset{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:420px;width:100%;margin:0 auto}
 .dl{margin:0;text-align:center;font-size:14px;color:#800}
-#dtime{text-align:center;font-size:72px;font-variant-numeric:tabular-nums;line-height:1.1}
+.di{display:flex;gap:12px;justify-content:center}.di label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:#800}.di input{width:130px;background:#000;color:#c00;border:1px solid #500;border-radius:12px;font:inherit;font-size:60px;line-height:1.1;text-align:center;padding:8px 0;font-variant-numeric:tabular-nums;caret-color:#c00;outline:none}.di input:focus{border-color:#c00}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dg button{min-height:52px}
 .dg button.on{border-color:#c00;background:#200}
@@ -84,7 +84,7 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 #dnum{font-variant-numeric:tabular-nums;line-height:1;font-size:min(46vw,48vh)}
 #dnum.l{font-size:min(25vw,40vh)}
 #dnum.w{opacity:.45}
-#dhint{font-size:12px;color:#300;margin:24px 0 0}
+#dhint{font-size:13px;color:#700;margin:24px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -145,13 +145,12 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 <div id="dk" hidden>
 <div id="dset">
 <p class="dl">Camera oscura · timer</p>
-<div id="dtime"></div>
-<div class="dg"><button data-d="-60">− 1 min</button><button data-d="60">+ 1 min</button><button data-d="-10">− 10 s</button><button data-d="10">+ 10 s</button><button data-d="-1">− 1 s</button><button data-d="1">+ 1 s</button></div>
+<div class="di"><label><input id="dmi" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Minuti"><span>min</span></label><label><input id="dsc" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Secondi"><span>sec</span></label></div>
 <div class="dg"><button id="ddl"></button><button id="dsn"></button></div>
 <button id="dgo">Avvia</button>
 <button id="dex">Esci</button>
 </div>
-<div id="drun" hidden><div id="dnum"></div><p id="dhint">tocca: pausa · tieni premuto: stop</p></div>
+<div id="drun" hidden><div id="dnum"></div><p id="dhint"></p><div class="dg" id="dbt" hidden style="width:100%;max-width:420px;margin-top:20px"><button id="dbk">Torna al timer</button><button id="dxx">Esci</button></div></div>
 </div>
 
 <script>
@@ -262,15 +261,17 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&(!g
 
 /* camera oscura */
 function dfmt(s){return s<60?String(s):mm(s)}
-function dset(){g('dtime').textContent=dfmt(DT)+(DT<60?' s':'');g('ddl').textContent='Ritardo 3 s: '+(DD?'sì':'no');g('ddl').classList.toggle('on',!!DD);g('dsn').textContent='Suono: '+(DS?'sì':'no');g('dsn').classList.toggle('on',!!DS)}
-function dview(m){dst=m;g('dset').hidden=m!='set';g('drun').hidden=m=='set'}
+function dset(){var a=document.activeElement;if(a!==g('dmi'))g('dmi').value=Math.floor(DT/60);if(a!==g('dsc'))g('dsc').value=('0'+(DT%60)).slice(-2);g('ddl').textContent='Ritardo 3 s: '+(DD?'sì':'no');g('ddl').classList.toggle('on',!!DD);g('dsn').textContent='Suono: '+(DS?'sì':'no');g('dsn').classList.toggle('on',!!DS)}
+var DH={wait:'tocca per annullare',run:'tocca: pausa · tieni premuto: stop',pause:'in pausa · tocca: riprendi · tieni premuto: stop',end:'finito · tocca per tornare'};
+function dui(){g('dhint').textContent=DH[dst]||'';g('dbt').hidden=!(dst=='end'||dst=='pause');g('dnum').style.opacity=dst=='pause'?'.45':''}
+function dview(m){dst=m;g('dset').hidden=m!='set';g('drun').hidden=m=='set';dui()}
 function dnum(t,wait){var n=g('dnum');n.textContent=dfmt(t);n.className=(t>=60?'l ':'')+(wait?'w':'')}
 function dloop(){
 var now=Date.now();
-if(dst=='wait'){if(now<dWait){dnum(Math.ceil((dWait-now)/1000),1);return}dst='run';dEnd=dWait+DT*1000}
+if(dst=='wait'){if(now<dWait){dnum(Math.ceil((dWait-now)/1000),1);return}dst='run';dEnd=dWait+DT*1000;dui()}
 if(dst!='run')return;
 var r=Math.max(0,Math.ceil((dEnd-now)/1000));dnum(r,0);
-if(r<=0){dst='end';clearInterval(dtk);beep(3);vib([400,200,400])}
+if(r<=0){dst='end';clearInterval(dtk);beep(3);vib([400,200,400]);dui()}
 }
 function dstart(){
 prime();lock();vib(20);
@@ -278,16 +279,21 @@ var now=Date.now();dWait=now+(DD?3000:0);dEnd=dWait+DT*1000;dview(DD?'wait':'run
 clearInterval(dtk);dtk=setInterval(dloop,100);dloop()}
 function dstop(){clearInterval(dtk);dview('set');dset()}
 g('dkb').onclick=function(){g('dk').hidden=false;lock();dview('set');dset()};
-g('dex').onclick=function(){clearInterval(dtk);g('dk').hidden=true;unlock()};
-document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){DT=Math.min(3599,Math.max(1,DT+parseInt(b.getAttribute('data-d'),10)));sv();dset()}});
+function dquit(){clearInterval(dtk);g('dk').hidden=true;unlock()}
+g('dex').onclick=dquit;g('dxx').onclick=dquit;g('dbk').onclick=dstop;
+['dmi','dsc'].forEach(function(id){var e=g(id);
+e.addEventListener('focus',function(){e.select()});
+e.addEventListener('input',function(){e.value=e.value.replace(/\D/g,'');var t=(parseInt(g('dmi').value,10)||0)*60+(parseInt(g('dsc').value,10)||0);if(t>=1){DT=Math.min(3599,t);sv()}});
+e.addEventListener('blur',function(){dset()});
+e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();e.blur()}})});
 g('ddl').onclick=function(){DD=DD?0:1;sv();dset()};
 g('dsn').onclick=function(){DS=DS?0:1;sv();dset()};
 g('dgo').onclick=dstart;
 var dr=g('drun');
-dr.addEventListener('pointerdown',function(){dlp=0;clearTimeout(dlpT);dlpT=setTimeout(function(){dlp=1;vib(60);dstop()},900)});
-dr.addEventListener('pointerup',function(){clearTimeout(dlpT);if(dlp){dlp=0;return}
-if(dst=='run'){dRem=dEnd-Date.now();dst='pause';clearInterval(dtk);g('dnum').style.opacity='.45'}
-else if(dst=='pause'){dEnd=Date.now()+dRem;dst='run';g('dnum').style.opacity='';clearInterval(dtk);dtk=setInterval(dloop,100);dloop()}
+dr.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;dlp=0;clearTimeout(dlpT);dlpT=setTimeout(function(){dlp=1;vib(60);dstop()},900)});
+dr.addEventListener('pointerup',function(e){if(e.target.closest('button'))return;clearTimeout(dlpT);if(dlp){dlp=0;return}
+if(dst=='run'){dRem=dEnd-Date.now();dst='pause';clearInterval(dtk);dui()}
+else if(dst=='pause'){dEnd=Date.now()+dRem;dst='run';dui();clearInterval(dtk);dtk=setInterval(dloop,100);dloop()}
 else if(dst=='end'||dst=='wait'){dstop()}});
 dr.addEventListener('pointercancel',function(){clearTimeout(dlpT)});
 
