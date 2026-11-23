@@ -129,7 +129,7 @@ details summary{cursor:pointer;font-size:14px;min-height:30px}
 <div class="seg" id="sn2"><button data-v="1">Attivi</button><button data-v="0">Muti</button></div>
 </details></div>
 
-<p class="note">Tutti i tempi valgono a 20°C. Capacità: i rivenditori Bellini indicano 15–20 rullini per litro; 15 è il valore prudente. Il tempo di fissaggio cresce fino a +50% al limite: è una stima mia, come i tempi di sviluppo a 400 e 800 ISO. Verifica con un test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente.</p>
+<p class="note">Tutti i tempi valgono a 20°C. Capacità: i rivenditori Bellini indicano 15–20 rullini per litro; 15 è il valore prudente. Il tempo di fissaggio cresce fino a +50% al limite: è una stima mia, come i tempi di sviluppo a 400 e 800 ISO. Verifica con un test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente. · Versione 6</p>
 </main>
 
 <div class="go"><div><button id="dkb">Camera oscura</button><button class="p" id="st">Avvia sessione guidata</button></div></div>
@@ -297,7 +297,9 @@ else if(dst=='pause'){dEnd=Date.now()+dRem;dst='run';dui();clearInterval(dtk);dt
 else if(dst=='end'||dst=='wait'){dstop()}});
 dr.addEventListener('pointercancel',function(){clearTimeout(dlpT)});
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});
+window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 ld();calc();
 </script>
 </body>
