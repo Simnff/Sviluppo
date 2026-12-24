@@ -139,7 +139,6 @@ body.dk nav{background:#000;border-color:#3a0000}body.dk nav button{color:#4a000
 .dkc small{font-size:9px;letter-spacing:.08em}
 
 /* V6b: come i riferimenti */
-#rn .pa,#p2 .pa{display:none}
 .vo{margin-top:10px;min-height:26px;padding:0 12px;border-radius:13px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--bg);color:var(--tx2);border:1px solid var(--bd)}
 .rctl{grid-template-columns:52px 72px 52px}
 .rctl .big,#rpb{min-height:72px;width:72px;padding:0;border-radius:50%;background:var(--ac);color:var(--acx);border:0;margin:0;font-size:0}
@@ -155,6 +154,17 @@ body.dk nav{background:#000;border-color:#3a0000}body.dk nav button{color:#4a000
 #dkn{margin:12px 0 0}#dkx{margin:2px 0 0!important}
 #p2 .ind i{background:#b00000}
 #p2 .ind{margin:2px 0 14px;color:#b00000}
+/* V6.1: scia colorata */
+#rn .pa{stroke-width:3;opacity:.35;filter:none}
+#rn .pa2{stroke-width:3.5;opacity:1;filter:drop-shadow(0 0 4px var(--rc))}
+#p2 .pa{opacity:.4}
+#p2 .pa2{opacity:1;stroke-width:2.5}
+/* V6.2: scia piena */
+#rn .pa{stroke-width:3;opacity:.9;filter:none}
+#rn .pa2{stroke-width:4;opacity:1;filter:drop-shadow(0 0 5px var(--rc))}
+#p2 .pa{opacity:.8}
+.sc .sb{margin-top:8px;min-height:34px;padding:0 14px;font-size:13px}
+.sv{text-align:right;font-size:14px;font-weight:500;max-width:62%}
 </style>
 </head>
 <body>
@@ -162,17 +172,21 @@ body.dk nav{background:#000;border-color:#3a0000}body.dk nav button{color:#4a000
 <section id="p0">
 <h1>Procedura</h1>
 <p class="sub" id="g0"></p>
-<div id="gl"></div>
+<p class="ey" style="margin-top:0">Riepilogo</p><div class="card" id="gsum"></div>
+<p class="ey">Da preparare</p><div class="card" id="gp"></div>
+<p class="ey">Passaggi</p><div id="gl"></div>
 <p class="note">Tutti i tempi valgono a 20°C. I tempi di sviluppo a 400 e 800 ISO e l’aumento del tempo di fissaggio sono stime mie: verifica con un test di chiarificazione.</p>
 </section>
 
 <section id="p1" hidden>
 <h1>Sviluppo</h1>
-<p class="sub">Imposta quantità e tempi, poi avvia.</p>
+<p class="sub">Imposta quantità e tempi. Per avviare vai su Procedura.</p>
 <div class="wn" id="wn" hidden></div>
 <div class="mg">
 <div class="m"><small>Rivelatore</small><b id="m1"></b><small id="m1b"></small></div>
 <div class="m"><small id="m2t">Fissaggio</small><b id="m2"></b><small id="m2b"></small></div>
+<div class="m"><small>Tempo sviluppo</small><b id="tv"></b><small id="pu"></small></div>
+<div class="m"><small>Tempo fissaggio</small><b id="tf"></b><small id="tfs"></small></div>
 </div>
 <p class="ey">Pellicola</p>
 <div class="card pad">
@@ -181,12 +195,13 @@ body.dk nav{background:#000;border-color:#3a0000}body.dk nav button{color:#4a000
 <div class="seg" id="si"><button data-k="iso" data-v="100">100</button><button data-k="iso" data-v="200">200</button><button data-k="iso" data-v="400">400</button><button data-k="iso" data-v="800">800</button></div>
 </div>
 <div id="rows"></div>
+<button id="tp" style="width:100%;min-height:50px;margin-top:6px">Vai alla procedura →</button>
 </section>
 
 <section id="p2" hidden>
 <div class="chips" id="dkc"></div>
 <p id="dkn"></p><p id="dkx"></p>
-<div class="dring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88"/><path class="pa" id="dpa" pathLength="100" d="M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12"/><circle class="dt" id="ddt" r="4" cx="100" cy="12"/></svg><div class="rc"><div id="dkt"></div><button id="dkv" class="vo"></button></div></div>
+<div class="dring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88"/><path class="pa" id="dpa" pathLength="100" d="M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12"/><path class="pa pa2" id="dpa2" pathLength="100" d="M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12"/><circle class="dt" id="ddt" r="4" cx="100" cy="12"/></svg><div class="rc"><div id="dkt"></div><button id="dkv" class="vo"></button></div></div>
 <div class="ind" id="dki"><i></i><span id="dkis"></span></div>
 <div class="dkb"><button id="dkb0" aria-label="Ricomincia o passo precedente"><svg viewBox="0 0 24 24"><path d="M19 5v14l-9-7zM9 5v14H7V5z"/></svg></button><button id="dkp" aria-label="Avvia"></button><button id="dkn2" aria-label="Passo successivo"><svg viewBox="0 0 24 24"><path d="M5 5v14l9-7zM15 5v14h2V5z"/></svg></button></div>
 <div class="dkg" id="dkg"></div>
@@ -209,16 +224,16 @@ body.dk nav{background:#000;border-color:#3a0000}body.dk nav button{color:#4a000
 </div>
 <p class="ey">Impostazioni</p>
 <div class="card" id="fset"></div>
-<p class="note">Il contatore conta i rullini fissati, non le sessioni: il fissaggio si esaurisce in base alla pellicola trattata. Capacità = rullini per litro × litri in bottiglia (i rivenditori Bellini indicano 15–20 per litro, 15 è prudente). Il tempo di fissaggio cresce fino a +50% al limite. Verifica col test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente. · Versione 6</p>
+<p class="note">Il contatore conta i rullini fissati, non le sessioni: il fissaggio si esaurisce in base alla pellicola trattata. Capacità = rullini per litro × litri in bottiglia (i rivenditori Bellini indicano 15–20 per litro, 15 è prudente). Il tempo di fissaggio cresce fino a +50% al limite. Verifica col test di chiarificazione: il fissaggio dura il doppio del tempo in cui un pezzo di pellicola diventa trasparente. · Versione 6.1</p>
 </section>
 
 <button class="gobtn" id="go" hidden>Avvia sviluppo</button>
 
 <nav id="nav">
-<button data-t="0" class="on"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z M9 8h6 M9 12h6 M9 16h4"/></svg>Procedura</button>
-<button data-t="1"><svg viewBox="0 0 24 24"><path d="M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Sviluppo</button>
-<button data-t="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2 M9 2h6"/></svg>Buio</button>
+<button data-t="1" class="on"><svg viewBox="0 0 24 24"><path d="M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Sviluppo</button>
 <button data-t="3"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Fissaggio</button>
+<button data-t="0"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z M9 8h6 M9 12h6 M9 16h4"/></svg>Procedura</button>
+<button data-t="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2 M9 2h6"/></svg>Buio</button>
 </nav>
 
 <div id="rn" hidden>
@@ -226,7 +241,7 @@ body.dk nav{background:#000;border-color:#3a0000}body.dk nav button{color:#4a000
 <div class="pips" id="rpg"></div>
 <div class="rmid">
 <h2 id="rsn"></h2><p id="rey"></p>
-<div class="ringw"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88"/><path class="pa" id="rpa" pathLength="100" d="M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12"/><circle class="dt" id="rdt" r="5.5" cx="100" cy="12"/></svg><div class="rc"><div id="rtm"></div><button id="rvo" class="vo"></button></div></div>
+<div class="ringw"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88"/><path class="pa" id="rpa" pathLength="100" d="M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12"/><path class="pa pa2" id="rpa2" pathLength="100" d="M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12"/><circle class="dt" id="rdt" r="5.5" cx="100" cy="12"/></svg><div class="rc"><div id="rtm"></div><button id="rvo" class="vo"></button></div></div>
 <div class="ind" id="rin"><i></i><span id="rit"></span></div>
 <p id="rsd"></p><p id="rsw"></p>
 </div>
@@ -244,7 +259,7 @@ function pbset(k){$('rpb').innerHTML=ICO[k];$('rpb').setAttribute('aria-label',L
 function vo(el){el.textContent=O.snd?'Suono attivo':'Suono muto'}
 function ind(t){$('rit').textContent=t;$('rin').style.visibility=t?'visible':'hidden'}
 var T={100:360,200:480,400:630,800:810};
-var D0={rolls:1,tank1:375,tank2:650,iso:200,devT:480,devR:31,ag1:30,ag2:60,ag3:10,stopN:2,stopT:60,fixR:4,fixAuto:1,fixT:300,w1:5,w2:10,w3:20,rinse:120,ml:700,used:0,fb:5,cpl:15,snd:1,vib:1};
+var D0={devAuto:1,rolls:1,tank1:375,tank2:650,iso:200,devT:480,devR:31,ag1:30,ag2:60,ag3:10,stopN:2,stopT:60,fixR:4,fixAuto:1,fixT:300,w1:5,w2:10,w3:20,rinse:120,ml:700,used:0,fb:5,cpl:15,snd:1,vib:1};
 var O={};for(var k0 in D0)O[k0]=D0[k0];
 var DN=[{n:'Sviluppo',a:'DEV',s:300},{n:'Arresto',a:'STOP',s:30},{n:'Fissaggio',a:'FIX',s:240}];
 var DA=1;
@@ -260,11 +275,13 @@ function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
 function cap(){return Math.max(1,Math.floor(O.cpl*O.ml/1000+1e-9))}
 function fixAutoT(){var q=Math.min(O.used/cap(),1);return Math.round(O.fb*60*(1+0.5*q)/5)*5}
 function fixTime(){return O.fixAuto?fixAutoT():O.fixT}
+function devTime(){return O.devAuto?T[O.iso]:O.devT}
+function pushN(){return Math.round(Math.log(O.iso/100)/Math.log(2))}
 function vol(){return O.rolls==1?O.tank1:O.tank2}
 function steps(){
 var v=vol(),dv=v/(1+O.devR),fx=v/(1+O.fixR),re=O.used>0,q=O.used/cap(),a=[];
 a.push({n:'Prepara a 20°C',d:'Rivelatore '+f1(dv)+' ml + '+f1(v-dv)+' ml acqua. '+(re?'Fissaggio: usa quello recuperato, servono '+v+' ml dalla bottiglia.':'Fissaggio nuovo: '+f1(fx)+' ml + '+f1(v-fx)+' ml acqua.'),s:0});
-a.push({n:'Sviluppo',d:'Versa in fretta e avvia. Agita continuo '+O.ag1+' s, poi '+O.ag3+' s ogni '+(O.ag2==60?'minuto':O.ag2+' s')+'. Svuota alla fine.',s:O.devT,cue:'dev',kind:'ag'});
+a.push({n:'Sviluppo',d:'Versa in fretta e avvia. Agita continuo '+O.ag1+' s, poi '+O.ag3+' s ogni '+(O.ag2==60?'minuto':O.ag2+' s')+'. Svuota alla fine.',s:devTime(),cue:'dev',kind:'ag'});
 for(var i=1;i<=O.stopN;i++)a.push({n:'Arresto, giro '+i,d:v+' ml di acqua'+(i>1?' pulita':'')+', capovolgi continuo, svuota.',s:O.stopT,ind:'Capovolgi continuo'});
 a.push({n:'Fissaggio',d:'Capovolgi continuo il 1° minuto, poi 2–3 volte al minuto. Poi recupera in bottiglia.',s:fixTime(),fix:1,cue:'fix',kind:'ag',w:q>=1?'Fissaggio al limite: cambialo o fai un test di chiarificazione.':''});
 [O.w1,O.w2,O.w3].forEach(function(w){if(w>0)a.push({n:'Lavaggio, '+w+' capovolgimenti',d:v+' ml di acqua, chiudi, capovolgi e svuota del tutto.',s:0,big:w+'×'})});
@@ -277,14 +294,14 @@ var ROWS=[
 ['Arresto',[['stopN','Giri di acqua',1,0,4,'n'],['stopT','Durata di ogni giro',15,15,300,'t']]],
 ['Fissaggio',[['fixR','Diluizione fissaggio',1,2,10,'r'],['fixT','Tempo di fissaggio',5,30,1800,'tf']]],
 ['Lavaggio',[['w1','1° ciclo, capovolgimenti',5,0,60,'x'],['w2','2° ciclo, capovolgimenti',5,0,60,'x'],['w3','3° ciclo, capovolgimenti',5,0,60,'x'],['rinse','Rinse acqua distillata',15,0,600,'tx']]]];
-function fv(k,t){var v=k=='fixT'?fixTime():O[k];
+function fv(k,t){var v=k=='fixT'?fixTime():k=='devT'?devTime():O[k];
 if(t=='ml')return v+' ml';if(t=='t'||t=='tf')return mm(v);if(t=='tx')return v?mm(v):'no';if(t=='r')return '1+'+v;if(t=='s')return v+' s';if(t=='x')return v?v+'×':'no';return String(v)}
 function renderSet(){
 var h='';ROWS.forEach(function(sec){
 h+='<p class="ey">'+sec[0]+'</p><div class="card">';
 sec[1].forEach(function(r){var k=r[0],t=r[5],extra='',hint='';
 if(k=='fixT')extra='<button class="pill '+(O.fixAuto?'on':'')+'" data-k="fixAuto" data-v="'+(O.fixAuto?0:1)+'">AUTO</button>';
-if(k=='devT'&&O.devT!=T[O.iso])hint='<small>base '+O.iso+' ISO: '+mm(T[O.iso])+'</small>';
+if(k=='devT'){extra='<button class="pill '+(O.devAuto?'on':'')+'" data-k="devAuto" data-v="'+(O.devAuto?0:1)+'">AUTO</button>';hint='<small>'+(O.devAuto?'segue gli ISO scelti · push +'+pushN():'manuale · base '+O.iso+' ISO: '+mm(T[O.iso]))+'</small>'}
 if(k=='fixT')hint='<small>'+(O.fixAuto?'calcolato dai rullini già fissati':'manuale')+'</small>';
 h+='<div class="row"><div>'+r[1]+hint+'</div><div class="stp">'+extra+'<button data-k="'+k+'" data-d="-1" aria-label="Meno">−</button><span class="v">'+fv(k,t)+'</span><button data-k="'+k+'" data-d="1" aria-label="Più">+</button></div></div>'});
 h+='</div>'});
@@ -308,8 +325,23 @@ h+='<div class="row"><div>Valori predefiniti<small>non tocca il contatore</small
 $('fset').innerHTML=h}
 function renderGuide(){
 var S2=steps(),tt=0,h='';
-S2.forEach(function(s,k){tt+=s.s;h+='<div class="sc '+(s.kind=='ag'?'ag':'')+'"><div class="nb">'+(k+1)+'</div><div style="flex:1"><b>'+s.n+'</b>'+(s.s?'<span class="tm">'+mm(s.s)+'</span>':'')+'<span class="d">'+s.d+'</span></div></div>'});
+S2.forEach(function(s,k){tt+=s.s;h+='<div class="sc '+(s.kind=='ag'?'ag':'')+'"><div class="nb">'+(k+1)+'</div><div style="flex:1"><b>'+s.n+'</b>'+(s.s?'<span class="tm">'+mm(s.s)+'</span>':'')+'<span class="d">'+s.d+'</span><button class="sb" data-k0="'+k+'">'+(s.s?'Avvia '+mm(s.s):'Apri')+'</button></div></div>'});
+var v=vol(),dv=v/(1+O.devR),fx=v/(1+O.fixR),re=O.used>0,nw=[O.w1,O.w2,O.w3].filter(function(x){return x>0}).length,pp=function(l,sm,val){return '<div class="row"><div>'+l+'<small>'+sm+'</small></div><b style="font-weight:500;text-align:right">'+val+'</b></div>'};
+$('gp').innerHTML=pp('Rivelatore','1+'+O.devR+' · usa e getta',f1(dv)+' ml + '+f1(v-dv)+' ml acqua')+pp('Fissaggio',re?'riuso · già diluito':'nuovo · 1+'+O.fixR,re?v+' ml dalla bottiglia':f1(fx)+' ml + '+f1(v-fx)+' ml acqua')+pp('Arresto',O.stopN+' giri di acqua',O.stopN?(O.stopN*v)+' ml':'no')+pp('Lavaggio',nw+' cicli di acqua',nw?(nw*v)+' ml':'no')+pp('Rinse','acqua distillata',O.rinse?v+' ml':'no');
 $('gl').innerHTML=h;
+var cy=[O.w1,O.w2,O.w3].filter(function(x){return x>0}),wt=(v-dv)+O.stopN*v+cy.length*v+(re?0:v-fx);
+var R2=[
+['Pellicola',O.rolls+(O.rolls==1?' rullino':' rullini')+' · '+v+' cc · '+O.iso+' ISO'+(pushN()?' (push +'+pushN()+')':'')],
+['Rivelatore','1+'+O.devR+' · '+f1(dv)+' ml + '+f1(v-dv)+' ml acqua · '+mm(devTime())],
+['Agitazione',O.ag1+' s continui, poi '+O.ag3+' s ogni '+O.ag2+' s'],
+['Arresto',O.stopN?O.stopN+' × '+mm(O.stopT)+' · '+v+' ml di acqua a giro':'nessuno'],
+['Fissaggio',(re?'riuso, '+v+' ml dalla bottiglia':'nuovo 1+'+O.fixR+' · '+f1(fx)+' ml + '+f1(v-fx)+' ml acqua')+' · '+mm(fixTime())],
+['Lavaggio',cy.length?cy.map(function(x){return x+'×'}).join(' · ')+' capovolgimenti':'nessuno'],
+['Rinse',O.rinse?v+' ml di acqua distillata · '+mm(O.rinse):'no'],
+['Acqua da preparare','circa '+Math.round(wt)+' ml'+(O.rinse?' + '+v+' ml distillata':'')],
+['Tempo cronometrato',mm(tt)]];
+$('gsum').innerHTML=R2.map(function(r){return '<div class="row"><div style="color:var(--tx2);font-size:14px">'+r[0]+'</div><div class="sv">'+r[1]+'</div></div>'}).join('');
+$('gl').onclick=function(e){var b=e.target.closest('button[data-k0]');if(!b)return;openRun([steps()[parseInt(b.getAttribute('data-k0'),10)]],true)};
 $('g0').textContent=O.rolls+(O.rolls==1?' rullino · ':' rullini · ')+vol()+' cc · '+O.iso+' ISO · '+mm(tt)+' cronometrati'}
 function renderCalc(){
 var v=vol(),dv=v/(1+O.devR),fx=v/(1+O.fixR),re=O.used>0,c=cap(),q=O.used/c;
@@ -317,6 +349,7 @@ pr('#sr',O.rolls);pr('#si',O.iso);
 $('m1').textContent=f1(dv)+' ml';$('m1b').textContent='+ '+f1(v-dv)+' ml acqua';
 $('m2t').textContent=re?'Fissaggio (riuso)':'Fissaggio (nuovo)';
 $('m2').textContent=re?v+' ml':f1(fx)+' ml';$('m2b').textContent=re?'dalla bottiglia, già diluito':'+ '+f1(v-fx)+' ml acqua';
+$('tv').textContent=mm(devTime());var pn=pushN();$('pu').textContent=pn?'push +'+pn+(O.iso>=400?' · stima':''):'nessun push';$('tf').textContent=mm(fixTime());$('tfs').textContent=O.fixAuto?'automatico':'manuale';
 var w=[];
 if(re&&O.ml<v)w.push('Hai circa '+O.ml+' ml di fissaggio ma la tank ne richiede '+v+': non copre la pellicola. Prepara fissaggio nuovo o usa 1 rullino.');
 else if(re&&O.ml-v<50)w.push('La bottiglia ha poco margine ('+O.ml+' ml per '+v+' ml): ad ogni travaso se ne perde un po’.');
@@ -326,12 +359,13 @@ var wn=$('wn');wn.hidden=!w.length;wn.innerHTML=w.map(function(x){return '<p>'+x
 function render(){renderCalc();renderSet();renderGuide();renderFix();renderDK();save()}
 function apply(k,d,v){
 if(v!==undefined&&v!==null){
-if(k=='iso'){O.iso=v;O.devT=T[v]}else O[k]=v;
+O[k]=v;
 render();return}
 if(k=='used'){O.used=clamp(O.used+d,0,199);render();return}
 var r=null;ROWS.forEach(function(s){s[1].forEach(function(x){if(x[0]==k)r=x})});
 if(!r)return;
 if(k=='fixT'&&O.fixAuto){O.fixT=fixAutoT();O.fixAuto=0}
+if(k=='devT'&&O.devAuto){O.devT=T[O.iso];O.devAuto=0}
 var nv=clamp(O[k]+d*r[2],r[3],r[4]);
 if(k=='devT'||k=='stopT'||k=='rinse'||k=='ag2'||k=='fixT')nv=Math.round(nv/5)*5;
 O[k]=nv;render()}
@@ -350,7 +384,7 @@ var tab=0;
 function showTab(n){
 tab=n;for(var i=0;i<4;i++)$('p'+i).hidden=i!=n;
 document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',parseInt(b.getAttribute('data-t'),10)==n)});
-$('go').hidden=n!=1;document.body.classList.toggle('dk',n==2);
+$('go').hidden=n!=0;document.body.classList.toggle('dk',n==2);
 theme(n==2?'#000000':'#f6f5f1');
 if(n==2){if(canFs&&!isFs())fsOn();lock();renderDK()}else{if(dst!='run'&&dst!='pause'&&$('rn').hidden)unlock();fsOff()}
 window.scrollTo(0,0)}
@@ -366,13 +400,12 @@ function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenE
 function fsOn(){try{var r=(docEl.requestFullscreen||docEl.webkitRequestFullscreen).call(docEl,{navigationUI:'hide'});if(r&&r.catch)r.catch(function(){})}catch(e){}}
 function fsOff(){try{if(isFs()){var r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
 function theme(c){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
-function ring(path,dot,p,amp,ph){
-var N=240,d;
-if(amp<0.02){if(!path._c){path.setAttribute('d','M100 12A88 88 0 1 1 100 188A88 88 0 1 1 100 12');path._c=1}}
-else{path._c=0;d='';for(var i=0;i<=N;i++){var th=-Math.PI/2+2*Math.PI*i/N,r=88+amp*Math.sin(14*th+ph);d+=(i?'L':'M')+(100+r*Math.cos(th)).toFixed(1)+' '+(100+r*Math.sin(th)).toFixed(1)}path.setAttribute('d',d)}
-path.style.strokeDasharray=(p*100)+' 200';path.style.opacity=p>0.002?1:0;
-var t2=-Math.PI/2+2*Math.PI*p,r2=88+(amp<0.02?0:amp*Math.sin(14*t2+ph));
-dot.setAttribute('cx',(100+r2*Math.cos(t2)).toFixed(1));dot.setAttribute('cy',(100+r2*Math.sin(t2)).toFixed(1))}
+function ring(path,dot,p,path2){
+var P=p*100,L=Math.min(p,0.14)*100,vis=p>0.002?'visible':'hidden';
+path.style.strokeDasharray=P+' 300';path.style.visibility=vis;
+if(path2){path2.style.strokeDasharray=L+' 300';path2.style.strokeDashoffset=String(-(P-L));path2.style.visibility=vis}
+var t=-Math.PI/2+2*Math.PI*p;
+dot.setAttribute('cx',(100+88*Math.cos(t)).toFixed(1));dot.setAttribute('cy',(100+88*Math.sin(t)).toFixed(1))}
 var S=[],si=0,single=false,rst='idle',rem=0,remMs=0,tot=0,endAt=0,tk=null,lastCue='',cueK='',exT=0,pushed=false,amp=0,ph=0,raf=0;
 function setCls(c){var r=$('rn');r.classList.remove('ag','fe','pre');if(c!='bl')r.classList.add(c)}
 function rshow(){
@@ -404,7 +437,7 @@ function frame(){
 if($('rn').hidden){raf=0;return}
 var s=S[si],p=0;
 if(rst=='sum'||rst=='done')p=1;else if(s&&s.s){if(rst=='run')remMs=Math.max(0,endAt-Date.now());p=1-remMs/(tot*1000)}
-ring($('rpa'),$('rdt'),p,0,0);raf=requestAnimationFrame(frame)}
+ring($('rpa'),$('rdt'),p,$('rpa2'));raf=requestAnimationFrame(frame)}
 function summary(){
 clearInterval(tk);rst='sum';var c=cap();
 $('rey').textContent='FINE';$('rsn').textContent=single?S[0].n+' completato':'Sessione completata';
@@ -457,7 +490,7 @@ if(dst=='run'){dRem=Math.max(0,dEnd-Date.now());if(dRem<=0&&!paint){dkEnd();retu
 var ms=(dst=='run'||dst=='pause')?dRem:(dst=='done'?0:dms());
 $('dkt').textContent=dst=='done'?'00:00':mm2(Math.ceil(ms/1000));
 var p=dst=='idle'?0:dst=='done'?1:1-ms/dms();
-ring($('dpa'),$('ddt'),p,0,0)}
+ring($('dpa'),$('ddt'),p,$('dpa2'))}
 function dkEnd(){
 clearInterval(dtk);
 if(nextOk()){beep(1);vib(150);di++;dRem=dms();dEnd=Date.now()+dRem;dst='run';dtk=setInterval(function(){dkTick(false)},200);renderDK();return}
@@ -481,7 +514,8 @@ document.addEventListener('webkitfullscreenchange',function(){if(tab==2)renderDK
 if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl&&$('rn').hidden&&dst!='run'){rl=true;location.reload()}});
 window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-load();render();showTab(0);
+$('tp').onclick=function(){showTab(0)};
+load();render();showTab(1);
 </script>
 </body>
 </html>

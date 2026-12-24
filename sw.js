@@ -1,4 +1,4 @@
-var CACHE = 'sviluppo-v10';
+var CACHE = 'sviluppo-v12';
 var FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
